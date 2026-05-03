@@ -9,7 +9,7 @@ server/.env
 client/.env
 
 # Firebase / Google Cloud secrets
-server/serviceAccountKey.json
+serviceAccountKey.json
 
 # Build folders
 dist/
