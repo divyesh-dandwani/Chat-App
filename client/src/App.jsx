@@ -27,13 +27,13 @@ function App() {
   }, []);
 
   return (
-    <div>
+    <>
       {user && token ? (
         <Chat user={user} />
       ) : (
         <Login setUser={setUser} />
       )}
-    </div>
+    </>
   );
 }
 

@@ -9,6 +9,7 @@ import { doc, setDoc } from "firebase/firestore";
 function Login({ setUser }) {
   const [isLogin, setIsLogin] = useState(false);
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -61,6 +62,7 @@ function Login({ setUser }) {
           uid: user.uid,
           name: name,
           email: user.email,
+          phone: phone,
           createdAt: new Date(),
         });
 
@@ -92,13 +94,22 @@ function Login({ setUser }) {
 
         <form onSubmit={handleAuth} style={styles.form}>
           {!isLogin && (
-            <input
-              type="text"
-              placeholder="Full Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-            />
+            <>
+              <input
+                type="text"
+                placeholder="Full Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+              <input
+                type="tel"
+                placeholder="Phone Number"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                required
+              />
+            </>
           )}
           <input
             type="email"
