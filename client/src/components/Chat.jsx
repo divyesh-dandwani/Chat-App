@@ -5,6 +5,9 @@ import { auth, db } from "../config/firebase";
 import { doc, getDoc } from "firebase/firestore";
 import Sidebar from "./Sidebar";
 import ChatWindow from "./ChatWindow";
+import SentRequests from "./SentRequests";
+import ReceivedRequests from "./ReceivedRequests";
+import SearchProfile from "./SearchProfile";
 
 function Chat({ user }) {
   const [currentUserProfile, setCurrentUserProfile] = useState(null);
@@ -12,6 +15,8 @@ function Chat({ user }) {
   const [selectedUser, setSelectedUser] = useState(null);
   const [messages, setMessages] = useState([]);
   const [chatId, setChatId] = useState(null);
+  const [activeView, setActiveView] = useState("chat"); // "chat" | "sent" | "received" | "search_profile"
+  const [searchResult, setSearchResult] = useState(null);
   
   const socketRef = useRef(null);
   const chatIdRef = useRef(null);
@@ -32,6 +37,17 @@ function Chat({ user }) {
       }).catch(err => console.log("Profile fetch err:", err));
     }
   }, [user]);
+
+  const fetchContacts = () => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+    fetch("http://localhost:5000/api/users", {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then(res => res.json())
+      .then(data => setUsers(data))
+      .catch(err => console.error("Error fetching users:", err));
+  };
 
   useEffect(() => {
     if (!user) return;
@@ -61,13 +77,14 @@ function Chat({ user }) {
       }
     });
 
-    // Fetch the list of users
-    fetch("http://localhost:5000/api/users", {
-      headers: { Authorization: `Bearer ${token}` }
-    })
-      .then(res => res.json())
-      .then(data => setUsers(data))
-      .catch(err => console.error("Error fetching users:", err));
+    // Sockets for real-time contact additions
+    socketRef.current.on("request_accepted", (data) => {
+      console.log("Real-time request accepted:", data);
+      fetchContacts();
+    });
+
+    // Fetch the list of users (contacts)
+    fetchContacts();
 
     return () => {
       if (socketRef.current) {
@@ -77,7 +94,9 @@ function Chat({ user }) {
   }, [user]);
 
   const handleSelectUser = (u) => {
+    setActiveView("chat");
     setSelectedUser(u);
+    setSearchResult(null);
     const token = localStorage.getItem("token");
     
     // Generate unique chatId lexicographically 
@@ -128,13 +147,35 @@ function Chat({ user }) {
         selectedUser={selectedUser} 
         onLogout={handleLogout} 
         currentUserProfile={currentUserProfile}
+        activeView={activeView}
+        setActiveView={setActiveView}
+        fetchContacts={fetchContacts}
+        onSelectSearchResult={(res) => {
+          setSearchResult({ ...res, currentUserUid: user.uid });
+          setActiveView("search_profile");
+          setSelectedUser(null);
+        }}
       />
-      <ChatWindow 
-        currentUser={user} 
-        selectedUser={selectedUser} 
-        messages={messages} 
-        onSendMessage={handleSendMessage} 
-      />
+      {activeView === "chat" ? (
+        <ChatWindow 
+          currentUser={user} 
+          selectedUser={selectedUser} 
+          messages={messages} 
+          onSendMessage={handleSendMessage} 
+        />
+      ) : activeView === "sent" ? (
+        <SentRequests />
+      ) : activeView === "received" ? (
+        <ReceivedRequests />
+      ) : (
+        searchResult && (
+          <SearchProfile 
+            searchResult={searchResult} 
+            onSelectUser={handleSelectUser}
+            fetchContacts={fetchContacts}
+          />
+        )
+      )}
     </div>
   );
 }

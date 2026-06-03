@@ -16,7 +16,7 @@ function ChatWindow({ currentUser, selectedUser, messages, onSendMessage }) {
     return (
       <div style={styles.emptyContainer}>
         <div style={styles.emptyState}>
-          <h2>Welcome to Aura Chat</h2>
+          <h2>Welcome to Chat-App</h2>
           <p>Select a user from the sidebar to start a conversation.</p>
         </div>
       </div>

@@ -19,6 +19,8 @@ const io = new Server(server, {
     },
 });
 
+app.set("io", io);
+
 io.use((socket, next) => {
     try {
         // 🔥 get token from frontend
@@ -43,6 +45,10 @@ io.use((socket, next) => {
 // Socket logic
 io.on("connection", (socket) => {
     console.log("User connected:", socket.id);
+
+    // Join personal room for targeted notifications
+    socket.join(socket.user.uid);
+    console.log(`User ${socket.user.uid} joined personal room`);
 
     // 🔥 User joins a specific chat room
     socket.on("join_chat", (chatId) => {
