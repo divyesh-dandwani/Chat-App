@@ -77,7 +77,8 @@ io.on("connection", (socket) => {
                 text: text,
                 userId: socket.user.uid,
                 email: socket.user.email,
-                chatId: chatId
+                chatId: chatId,
+                createdAt: messageDoc.createdAt.toISOString()
             });
         } catch (error) {
             console.error(error);
