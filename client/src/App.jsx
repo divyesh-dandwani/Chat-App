@@ -7,6 +7,7 @@ import Login from "./components/Login";
 function App() {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(localStorage.getItem("token"));
+  const [theme, setTheme] = useState(localStorage.getItem("theme") || "dark");
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -26,10 +27,20 @@ function App() {
     return () => clearInterval(interval);
   }, []);
 
+  // 🌓 theme sync effect
+  useEffect(() => {
+    if (theme === "light") {
+      document.body.classList.add("light-theme");
+    } else {
+      document.body.classList.remove("light-theme");
+    }
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
   return (
     <>
       {user && token ? (
-        <Chat user={user} />
+        <Chat user={user} theme={theme} setTheme={setTheme} />
       ) : (
         <Login setUser={setUser} />
       )}

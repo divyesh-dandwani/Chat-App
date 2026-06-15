@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
 
+const parseRequestDate = (createdAt) => {
+  if (!createdAt) return null;
+  if (typeof createdAt === 'object' && createdAt._seconds !== undefined) {
+    return new Date(createdAt._seconds * 1000);
+  }
+  return new Date(createdAt);
+};
+
 function SentRequests() {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -69,8 +77,9 @@ function SentRequests() {
           </div>
         ) : (
           requests.map((req) => {
-            const dateStr = req.createdAt 
-              ? new Date(req.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) 
+            const msgDate = parseRequestDate(req.createdAt);
+            const dateStr = msgDate && !isNaN(msgDate.getTime())
+              ? msgDate.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) 
               : "Unknown date";
             const initial = req.receiverName ? req.receiverName[0].toUpperCase() : "U";
 
@@ -166,7 +175,7 @@ const styles = {
     alignItems: "center",
     padding: "20px",
     borderRadius: "16px",
-    backgroundColor: "rgba(30, 41, 59, 0.4)",
+    backgroundColor: "var(--bg-card)",
     border: "1px solid var(--border-color)",
     transition: "transform 0.2s ease",
   },

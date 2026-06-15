@@ -9,7 +9,7 @@ import SentRequests from "./SentRequests";
 import ReceivedRequests from "./ReceivedRequests";
 import SearchProfile from "./SearchProfile";
 
-function Chat({ user }) {
+function Chat({ user, theme, setTheme }) {
   const [currentUserProfile, setCurrentUserProfile] = useState(null);
   const [users, setUsers] = useState([]);
   const [selectedUser, setSelectedUser] = useState(null);
@@ -155,6 +155,8 @@ function Chat({ user }) {
           setActiveView("search_profile");
           setSelectedUser(null);
         }}
+        theme={theme}
+        setTheme={setTheme}
       />
       {activeView === "chat" ? (
         <ChatWindow 

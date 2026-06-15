@@ -9,7 +9,9 @@ function Sidebar({
   activeView,
   setActiveView,
   fetchContacts,
-  onSelectSearchResult
+  onSelectSearchResult,
+  theme,
+  setTheme
 }) {
   const [search, setSearch] = useState("");
   const [showModal, setShowModal] = useState(false);
@@ -90,6 +92,13 @@ function Sidebar({
               onClick={() => setActiveView(activeView === "received" ? "chat" : "received")}
             >
               R
+            </button>
+            <button 
+              style={styles.iconBtn}
+              title={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
+              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            >
+              {theme === "light" ? "🌙" : "☀️"}
             </button>
           </div>
         </div>

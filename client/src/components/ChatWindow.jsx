@@ -111,13 +111,19 @@ function ChatWindow({ currentUser, selectedUser, messages, onSendMessage }) {
                   style={{
                     ...styles.messageBubble,
                     backgroundColor: isOwn ? "var(--primary)" : "var(--bg-hover)",
+                    color: isOwn ? "#ffffff" : "var(--text-main)",
                     borderRadius: isOwn
                       ? "16px 16px 4px 16px"
                       : "16px 16px 16px 4px",
                   }}
                 >
                   <span style={styles.messageText}>{msg.text}</span>
-                  <span style={styles.messageTime}>
+                  <span 
+                    style={{
+                      ...styles.messageTime,
+                      color: isOwn ? "rgba(255, 255, 255, 0.6)" : "var(--text-muted)"
+                    }}
+                  >
                     {formatMessageTime(msgDate)}
                   </span>
                 </div>
@@ -212,7 +218,6 @@ const styles = {
   messageBubble: {
     maxWidth: "70%",
     padding: "8px 12px 24px 12px",
-    color: "white",
     boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
     position: "relative",
     minWidth: "90px",
@@ -223,7 +228,6 @@ const styles = {
   },
   messageTime: {
     fontSize: "10px",
-    color: "rgba(255, 255, 255, 0.5)",
     position: "absolute",
     bottom: "4px",
     right: "8px",
@@ -238,12 +242,12 @@ const styles = {
   dateHeader: {
     padding: "6px 16px",
     borderRadius: "10px",
-    backgroundColor: "rgba(30, 41, 59, 0.75)",
+    backgroundColor: "var(--bg-hover)",
     border: "1px solid var(--border-color)",
     color: "var(--text-muted)",
     fontSize: "12px",
     fontWeight: "600",
-    boxShadow: "0 2px 4px rgba(0, 0, 0, 0.15)",
+    boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
   },
   messageGroup: {
     display: "flex",

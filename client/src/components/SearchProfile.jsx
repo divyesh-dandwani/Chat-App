@@ -174,11 +174,11 @@ const styles = {
     alignItems: "center",
     padding: "40px",
     borderRadius: "24px",
-    backgroundColor: "rgba(30, 41, 59, 0.6)",
+    backgroundColor: "var(--bg-card)",
     border: "1px solid var(--border-color)",
     width: "100%",
     maxWidth: "400px",
-    boxShadow: "0 8px 32px rgba(0,0,0,0.2)",
+    boxShadow: "0 8px 32px rgba(0,0,0,0.1)",
   },
   avatar: {
     width: "96px",
