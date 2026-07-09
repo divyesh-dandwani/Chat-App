@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { io } from "socket.io-client";
+import API_BASE_URL from "../config/api";
 import { signOut } from "firebase/auth";
 import { auth, db } from "../config/firebase";
 import { doc, getDoc } from "firebase/firestore";
@@ -41,7 +42,7 @@ function Chat({ user, theme, setTheme }) {
   const fetchContacts = () => {
     const token = localStorage.getItem("token");
     if (!token) return;
-    fetch("http://localhost:5000/api/users", {
+    fetch(`${API_BASE_URL}/api/users`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -55,7 +56,7 @@ function Chat({ user, theme, setTheme }) {
     if (!token) return;
 
     // Connect socket
-    socketRef.current = io("http://localhost:5000", {
+    socketRef.current = io(API_BASE_URL, {
       transports: ["websocket"],
       auth: { token },
     });
@@ -110,7 +111,7 @@ function Chat({ user, theme, setTheme }) {
     socketRef.current.emit("join_chat", newChatId);
 
     // Fetch chat history
-    fetch(`http://localhost:5000/api/messages/${newChatId}`, {
+    fetch(`${API_BASE_URL}/api/messages/${newChatId}`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => {

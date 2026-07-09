@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { auth, db } from "../config/firebase";
+import API_BASE_URL from "../config/api";
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
@@ -28,7 +29,7 @@ function Login({ setUser }) {
         const user = userCred.user;
 
         // 🔥 Call backend to get JWT
-        const res = await fetch("http://localhost:5000/api/auth/login", {
+        const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

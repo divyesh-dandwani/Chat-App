@@ -1,4 +1,5 @@
 import { useState } from "react";
+import API_BASE_URL from "../config/api";
 
 function SearchProfile({ searchResult, onSelectUser, fetchContacts }) {
   const { user, relation: initialRelation } = searchResult;
@@ -19,7 +20,7 @@ function SearchProfile({ searchResult, onSelectUser, fetchContacts }) {
     setLoading(true);
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:5000/api/requests/send", {
+      const res = await fetch(`${API_BASE_URL}/api/requests/send`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -44,7 +45,7 @@ function SearchProfile({ searchResult, onSelectUser, fetchContacts }) {
     setLoading(true);
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:5000/api/requests/cancel", {
+      const res = await fetch(`${API_BASE_URL}/api/requests/cancel`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -66,7 +67,7 @@ function SearchProfile({ searchResult, onSelectUser, fetchContacts }) {
     setLoading(true);
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:5000/api/requests/respond", {
+      const res = await fetch(`${API_BASE_URL}/api/requests/respond`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

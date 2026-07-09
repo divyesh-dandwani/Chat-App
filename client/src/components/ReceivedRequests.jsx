@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../config/api";
 
 const parseRequestDate = (createdAt) => {
   if (!createdAt) return null;
@@ -16,7 +17,7 @@ function ReceivedRequests() {
   const fetchReceivedRequests = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:5000/api/requests/received", {
+      const res = await fetch(`${API_BASE_URL}/api/requests/received`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (!res.ok) throw new Error("Failed to fetch received requests");
@@ -36,7 +37,7 @@ function ReceivedRequests() {
   const handleResponse = async (requestId, action) => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:5000/api/requests/respond", {
+      const res = await fetch(`${API_BASE_URL}/api/requests/respond`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

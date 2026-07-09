@@ -1,4 +1,5 @@
 import { useState } from "react";
+import API_BASE_URL from "../config/api";
 
 function Sidebar({ 
   users, 
@@ -26,7 +27,7 @@ function Sidebar({
   const triggerPhoneSearch = async (phoneQuery) => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch(`http://localhost:5000/api/users/search?phone=${encodeURIComponent(phoneQuery)}`, {
+      const res = await fetch(`${API_BASE_URL}/api/users/search?phone=${encodeURIComponent(phoneQuery)}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.status === 404) {

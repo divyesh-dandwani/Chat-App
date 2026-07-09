@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../config/api";
 
 const parseRequestDate = (createdAt) => {
   if (!createdAt) return null;
@@ -16,7 +17,7 @@ function SentRequests() {
   const fetchSentRequests = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:5000/api/requests/sent", {
+      const res = await fetch(`${API_BASE_URL}/api/requests/sent`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (!res.ok) throw new Error("Failed to fetch sent requests");
@@ -37,7 +38,7 @@ function SentRequests() {
     if (!confirm("Are you sure you want to cancel this chat request?")) return;
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:5000/api/requests/cancel", {
+      const res = await fetch(`${API_BASE_URL}/api/requests/cancel`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
